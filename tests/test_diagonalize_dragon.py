@@ -42,8 +42,8 @@ def test_invalid_labels_rejected():
         build_transition_matrix([0.0, 1.5, 0.0])
 
 
-def test_identity_operator_is_diagonalizable():
-    report = analyze_regime_sequence([0, 0, 1, 1, 2, 2], n_regimes=3)
-    assert np.allclose(report.transition_matrix, np.eye(3))
+def test_reducible_operator_is_diagonalizable_when_eigenbasis_is_complete():
+    report = analyze_regime_sequence([0, 0, 1, 0], n_regimes=2)
+    assert np.allclose(report.transition_matrix, [[0.5, 0.5], [1.0, 0.0]])
     assert report.diagonalizable_numerically
     assert report.reconstruction_error < 1e-8
